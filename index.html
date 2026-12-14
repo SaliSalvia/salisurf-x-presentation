@@ -81,14 +81,14 @@ h2.title::after{content:"";display:block;width:90px;height:4px;border-radius:4px
 #s1 .bg{position:absolute;inset:0;background:url(assets/hero.webp) center/cover;transform:scale(1.08);transition:transform 8s ease}
 #s1.active .bg{transform:scale(1)}
 #s1 .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,rgba(3,10,26,.97) 0%,rgba(3,10,26,.85) 40%,rgba(3,10,26,.15) 75%,rgba(3,10,26,.4))}
-#s1 .content{position:absolute;top:0;bottom:0;right:72px;width:780px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+#s1 .content{z-index:1;position:absolute;top:0;bottom:0;right:72px;width:780px;display:flex;flex-direction:column;justify-content:center;gap:18px}
 #s1 .ver{align-self:flex-start;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,185,56,.5);color:var(--gold2);background:rgba(255,185,56,.08)}
 #s1 .bigsig{width:760px;margin-right:-30px;filter:drop-shadow(0 0 30px rgba(47,140,255,.45)) drop-shadow(0 0 60px rgba(255,185,56,.15))}
 #s1 h1{font-size:42px;font-weight:900}
 #s1 .sub{font-size:21px;color:var(--mute)}
 #s1 .gh{display:inline-flex;align-items:center;gap:8px;color:var(--cyan);font-size:15px;text-decoration:none;align-self:flex-start;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(8,24,56,.55);transition:.25s}
 #s1 .gh:hover{border-color:var(--cyan)}
-#s1 .by{display:flex;align-items:center;gap:14px;margin-top:10px;color:#8aa3c8;font-size:14px}
+#s1 .by{display:flex;white-space:nowrap;align-items:center;gap:14px;margin-top:10px;color:#8aa3c8;font-size:14px}
 #s1 .by img{height:62px;width:auto}
 #s1 .orbit{position:absolute;left:70px;bottom:60px;display:flex}
 #s1 .orbit img{width:118px;height:118px;margin-left:-18px;border-radius:50%;transition:transform .5s;filter:drop-shadow(0 0 18px rgba(0,0,0,.6))}
@@ -251,37 +251,40 @@ input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;bac
 #s13 .salar{width:360px;margin-top:4px}
 .cta{display:inline-flex;gap:10px;align-items:center;padding:12px 22px;border-radius:12px;background:linear-gradient(90deg,var(--gold),#e48a00);color:#1a0d00;font-weight:800;text-decoration:none;box-shadow:0 10px 30px rgba(255,185,56,.25);transition:.25s}
 .cta:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,185,56,.4)}
-body.flow{overflow-x:hidden;overflow-y:auto}
-body.flow #viewport{position:relative;display:block}
-body.flow #stage{width:100%;height:auto;transform:none!important}
-body.flow .slide{position:relative;opacity:1;visibility:visible;transform:none!important;padding:84px 18px 70px;border-radius:0;min-height:100svh}
-body.flow .slide::before{border-radius:0;border-width:0 0 1px}
-body.flow .slide .rv{opacity:1;transform:none}
-body.flow h2.title{font-size:28px}
-body.flow .s2grid,body.flow .s4grid,body.flow .s5grid,body.flow .s6grid,body.flow .s8grid,body.flow .s9grid,body.flow .s12grid,body.flow #s13 .wrap,body.flow .cols,body.flow .two,body.flow .tl{grid-template-columns:1fr}
-body.flow .pipe{grid-template-columns:repeat(4,1fr);row-gap:18px}
-body.flow .pipe .line{display:none}
-body.flow .stats{grid-template-columns:repeat(2,1fr)}
-body.flow .flow{grid-template-columns:1fr}
-body.flow .flow .arr{transform:rotate(-90deg);height:30px;animation:none}
-body.flow .donutwrap{grid-template-columns:1fr;justify-items:center}
-body.flow #donut{width:240px;height:240px}
-body.flow .eqbig{font-size:17px;white-space:normal}
-body.flow #s1{min-height:100svh}
-body.flow #s1 .content{position:relative;right:auto;width:auto;padding:110px 20px 180px;min-height:100svh}
-body.flow #s1 .bigsig{width:100%;margin:0}
-body.flow #s1 h1{font-size:28px}
-body.flow #s1 .orbit{left:50%;transform:translateX(-50%);bottom:30px}
-body.flow #s1 .orbit img{width:88px;height:88px}
-body.flow #s13 .right .bigsig,body.flow #s13 .salar{width:90%}
-body.flow #aoiWrap{height:360px}
-body.flow .sfoot{left:18px;right:18px}
-body.flow #navbar,body.flow .hint{display:none}
-body.flow .brand .sg{height:24px}
-body.flow .stepdetail{grid-template-columns:1fr}
-body.flow .idxrow{grid-template-columns:90px 1fr 20px}
-body.flow .code{font-size:11px;white-space:pre-wrap}
-body.flow .imgcard img{height:auto!important}
+body.flowmode{overflow-x:hidden;overflow-y:auto}
+body.flowmode #viewport{position:relative;display:block}
+body.flowmode #stage{width:100%;height:auto;transform:none!important}
+body.flowmode .slide{position:relative;opacity:1;visibility:visible;transform:none!important;padding:84px 18px 70px;border-radius:0;min-height:100svh}
+body.flowmode .slide::before{border-radius:0;border-width:0 0 1px}
+body.flowmode .slide .rv{opacity:1;transform:none}
+body.flowmode h2.title{font-size:28px}
+body.flowmode .s2grid,body.flowmode .s4grid,body.flowmode .s5grid,body.flowmode .s6grid,body.flowmode .s8grid,body.flowmode .s9grid,body.flowmode .s12grid,body.flowmode #s13 .wrap,body.flowmode .cols,body.flowmode .two,body.flowmode .tl{grid-template-columns:1fr}
+body.flowmode .pipe{grid-template-columns:repeat(4,1fr);row-gap:18px}
+body.flowmode .pipe .line{display:none}
+body.flowmode .stats{grid-template-columns:repeat(2,1fr)}
+body.flowmode .flow{grid-template-columns:1fr}
+body.flowmode .flow .arr{transform:rotate(-90deg);height:30px;animation:none}
+body.flowmode .donutwrap{grid-template-columns:1fr;justify-items:center}
+body.flowmode #donut{width:240px;height:240px}
+body.flowmode .eqbig{font-size:17px;white-space:normal}
+body.flowmode #s1{min-height:100svh}
+body.flowmode #s1 .content{position:relative;right:auto;width:auto;padding:110px 20px 180px;min-height:100svh}
+body.flowmode #s1 .bigsig{width:100%;margin:0}
+body.flowmode #s1 h1{font-size:28px}
+body.flowmode #s1 .orbit{left:50%;transform:translateX(-50%);bottom:30px}
+body.flowmode #s1 .orbit img{width:88px;height:88px}
+body.flowmode #s1 .scan{opacity:.25}
+body.flowmode #s1 .by{flex-wrap:wrap;gap:8px}
+body.flowmode #s1 .by img{height:52px;max-width:100%}
+body.flowmode #s13 .right .bigsig,body.flowmode #s13 .salar{width:90%}
+body.flowmode #aoiWrap{height:360px}
+body.flowmode .sfoot{left:18px;right:18px}
+body.flowmode #navbar,body.flowmode .hint{display:none}
+body.flowmode .brand .sg{height:24px}
+body.flowmode .stepdetail{grid-template-columns:1fr}
+body.flowmode .idxrow{grid-template-columns:90px 1fr 20px}
+body.flowmode .code{font-size:11px;white-space:pre-wrap}
+body.flowmode .imgcard img{height:auto!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -533,13 +536,13 @@ body.flow .imgcard img{height:auto!important}
 const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const slides=$$('.slide'),N=slides.length;let cur=0;
-const isFlow=()=>document.body.classList.contains('flow');
+const isFlow=()=>document.body.classList.contains('flowmode');
 slides.forEach((s,i)=>{if(!i)return;const f=document.createElement('div');f.className='sfoot';f.innerHTML=`<img src="assets/salisurfx-signature.webp" alt="SaliSurf-X"><span>${fa(i+1)} / ${fa(N)}</span>`;s.appendChild(f)});
 const dots=$('#dots'),ov=$('#ovgrid');
 slides.forEach((s,i)=>{const b=document.createElement('button');b.title=s.dataset.title;b.setAttribute('aria-label',s.dataset.title);b.onclick=()=>go(i);dots.appendChild(b);
   const c=document.createElement('button');c.className='ovc';c.innerHTML=`<span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${s.dataset.title}</span>`;c.onclick=()=>{toggleOv(false);go(i)};ov.appendChild(c)});
 const stage=$('#stage');
-function layout(){const w=innerWidth,h=innerHeight,flow=w<900||w/h<1.05;document.body.classList.toggle('flow',flow);stage.style.transform=flow?'':`scale(${Math.min(w/1480,h/860)})`}
+function layout(){const w=innerWidth,h=innerHeight,flow=w<900||w/h<1.05;document.body.classList.toggle('flowmode',flow);stage.style.transform=flow?'':`scale(${Math.min(w/1480,h/860)})`}
 addEventListener('resize',layout);layout();
 const hooks={};
 function go(i,fromHash){i=Math.max(0,Math.min(N-1,i));
